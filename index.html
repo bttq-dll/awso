@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Discord Role Ranks – Reference</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- gg sans (Discord font) -->
+  <link href="https://fonts.cdnfonts.com/css/gg-sans-2" rel="stylesheet">
+
+  <style>
+    :root,
+    [data-bs-theme="light"] {
+      /* Bootstrap light theme overrides */
+      --bs-body-bg: #dddeeb;
+      --bs-body-color: #2e3338;
+      --bs-secondary-color: #747f8d;
+      --bs-tertiary-bg: #f2f3f5;
+      
+      /* Custom variables for light theme */
+      --bg-main: var(--bs-body-bg);
+      --bg-surface: var(--bs-tertiary-bg);
+      --bg-soft: rgba(0, 0, 0, 0.03);
+      --bg-hover: #e3e5e8;
+      --text-main: var(--bs-body-color);
+      --text-muted: var(--bs-secondary-color);
+      --border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    [data-bs-theme="dark"] {
+      /* Bootstrap dark theme overrides */
+      --bs-body-bg: #0e0f13;
+      --bs-body-color: #e6e6eb;
+      --bs-secondary-color: #b5bac1;
+      --bs-tertiary-bg: #111318;
+      
+      /* Custom variables for dark theme */
+      --bg-main: var(--bs-body-bg);
+      --bg-surface: var(--bs-tertiary-bg);
+      --bg-soft: rgba(255, 255, 255, 0.03);
+      --bg-hover: #161922;
+      --text-main: var(--bs-body-color);
+      --text-muted: var(--bs-secondary-color);
+      --border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'gg sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Theme switcher */
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .theme-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Main container layout */
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    @media (max-width: 992px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .theme-switcher {
+        position: static;
+        margin-bottom: 1rem;
+      }
+    }
+
+    /* Left column - Roles list */
+    .roles-column {
+      max-width: 100%;
+    }
+
+    /* Right column - Preview */
+    .preview-column {
+      position: sticky;
+      top: 2rem;
+      height: fit-content;
+    }
+
+    /* Invisible table */
+    .rank-table {
+      display: grid;
+    grid-template-columns: 46px 2fr 3fr;
+    gap: 0rem;
+      align-items: center;
+    }
+
+    .rank-row {
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .rank-row:hover {
+      background: var(--bg-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .rank-row+.rank-row {
+      margin-top: 0.75rem;
+    }
+
+    .rank-icon img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+    }
+
+    .rank-name {
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .rank-gradient {
+      height: 10px;
+      border-radius: 999px;
+    }
+
+    .timestamp {
+      color: var(--text-muted);
+      opacity: 0.7;
+      font-family: 'gg sans medium', sans-serif;
+      font-size: 10px;
+    }
+
+    /* Gradient bars (reference) */
+    .grad-user {
+      background: linear-gradient(90deg, #8E8E8E, #8E8E8E);
+    }
+
+    .grad-booster {
+      background: linear-gradient(90deg, #FF73FA, #FF73FA);
+    }
+
+    .grad-translator {
+      background: linear-gradient(90deg, #42B0FF, #42B0FF);
+    }
+
+    .grad-bughunter {
+      background: linear-gradient(90deg, #FF8C42, #FF8C42);
+    }
+
+        .grad-supporter {
+      background: linear-gradient(90deg, #9CFF42, #9CFF42);
+    }
+
+        .grad-monthlysupporter {
+      background: linear-gradient(90deg, #FFD142, #FFD142);
+    }
+
+        .grad-monthlysupporterplus {
+      background: linear-gradient(90deg, #FF6A42, #FF6A42);
+    }
+
+        .grad-partner {
+      background: linear-gradient(90deg, #9147FF, #9147FF);
+    }
+
+        .grad-promoter {
+      background: linear-gradient(90deg, #42FFC9, #42FFC9);
+    }
+        .grad-vip {
+      background: linear-gradient(90deg, #FF42B4, #bb719d);
+    }
+
+            .grad-staff {
+      background: linear-gradient(90deg, #0059B9, #0059B9);
+    }
+
+            .grad-support {
+      background: linear-gradient(90deg, #4DC1FF, #42FF7E);
+    }
+
+            .grad-moderation {
+      background: linear-gradient(90deg, #FF6B6B, #FF4757);
+    }
+
+            .grad-management {
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+    }
+    /* Discord-like animated gradient text */
+    .gradient-text {
+      background-size: 200% 200%;
+      animation: discordGradient 2s linear infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes discordGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    .g-user {
+      background-image: linear-gradient(90deg, #8E8E8E, #8E8E8E, #8E8E8E);
+    }
+
+    .g-booster {
+      background-image: linear-gradient(90deg, #FF73FA, #FF73FA, #FF73FA);
+    }
+
+    .g-translator {
+      background-image: linear-gradient(90deg, #42B0FF, #42B0FF, #42B0FF);
+    }
+
+    .g-bughunter {
+      background-image: linear-gradient(90deg, #FF8C42, #FF8C42, #FF8C42);
+    }
+
+        .g-supporter {
+      background-image: linear-gradient(90deg, #9CFF42, #9CFF42, #9CFF42);
+    }
+        .g-monthlysupporter {
+      background-image: linear-gradient(90deg, #FFD142, #FFD142, #FFD142);
+    }
+        .g-monthlysupporterplus {
+      background-image: linear-gradient(90deg, #FF6A42, #FF6A42, #FF6A42);
+    }
+        .g-partner {
+      background-image: linear-gradient(90deg, #9147FF, #9147FF, #9147FF);
+    }
+        .g-promoter {
+      background-image: linear-gradient(90deg, #42FFC9, #42FFC9, #42FFC9);
+    }
+        .g-vip {
+      background-image: linear-gradient(90deg, #FF42B4, #bb719d, #FF42B4);
+    }
+            .g-staff {
+      background-image: linear-gradient(90deg, #0059B9, #0059B9, #0059B9);
+    }
+            .g-support {
+      background-image: linear-gradient(90deg, #4DC1FF, #42FF7E, #4DC1FF);
+    }
+            .g-moderation {
+      background-image: linear-gradient(90deg, #FF6B6B, #FF4757, #FF6B6B);
+    }
+            .g-management {
+      background-image: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+    }
+    /* Example message */
+    .message-preview {
+      background: var(--bg-surface);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      transition: all 120ms ease;
+      padding: 1.25rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .message-text {
+      font-family: 'gg sans Normal', sans-serif;
+      font-size: 16px;
+    }
+
+    .message-text img {
+      margin-bottom: 2px;
+    }
+
+    /* Badge adjustments for theme */
+    .badge-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.1);
+      padding: 2px 6px;
+      border-radius: 12px;
+      line-height: 12px;
+    }
+
+    [data-bs-theme="dark"] .badge-wrapper {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .server-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(0, 0, 0, 0.1);
+      padding: 0 4px;
+      border-radius: 4px;
+      line-height: 14px;
+    }
+
+    [data-bs-theme="dark"] .server-badge {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Fix for text-muted class */
+    .text-muted {
+      color: var(--text-muted) !important;
+    }
+    
+    /* Fix for border opacity utilities */
+    .border-opacity-25 {
+      --bs-border-opacity: 0.25;
+    }
+    
+    .opacity-25 {
+      opacity: 0.25 !important;
+    }
+    /* Add to existing CSS */
+.rank-row small {
+  font-size: 10px;
+  line-height: 1.3;
+  display: block;
+  margin-top: 2px;
+  opacity: 0.8;
+  font-family: 'gg sans medium', sans-serif;
+}
+    footer {
+      margin-top: 4rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 13px;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+
+<body data-bs-theme="dark">
+
+  <!-- Theme switcher -->
+  <div class="theme-switcher">
+    <button class="theme-btn" id="themeToggle">
+      <span id="themeText">Light Mode</span>
+    </button>
+  </div>
+
+  <div class="main-container py-5">
+
+    <!-- Left Column: Roles List -->
+    <div class="roles-column">
+      <h1 class="mb-1 fw-bold">Server Roles</h1>
+      <p class="text-muted mb-4">Hover a role to preview its message appearance</p>
+
+      <!-- Role documentation -->
+      <div class="rank-row rank-table" data-role="user">
+        <div class="rank-icon"><img src="icons/members.png" alt="user"></div>
+        <div>
+          <div class="rank-name">USER</div>
+          <small class="text-muted">Neutral gray, readable on both themes.<br>#8E8E8E</small>
+        </div>
+        <div class="rank-gradient grad-user"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="booster">
+        <div class="rank-icon"><img src="icons/booster.png" alt="booster"></div>
+        <div>
+          <div class="rank-name">SERVER BOOSTER</div>
+          <small class="text-muted">Bright pink, pops without being harsh.<br>#FF73FA</small>
+        </div>
+        <div class="rank-gradient grad-booster"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="translator">
+        <div class="rank-icon"><img src="icons/translator.png" alt="translator"></div>
+        <div>
+          <div class="rank-name">TRANSLATOR</div>
+          <small class="text-muted">Reliable, readable blue.<br>#42B0FF</small>
+        </div>
+        <div class="rank-gradient grad-translator"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="bughunter">
+        <div class="rank-icon"><img src="icons/bughunter.png" alt="bughunter"></div>
+        <div>
+          <div class="rank-name">BUG HUNTER</div>
+          <small class="text-muted">Vibrant orange, stands out.<br>#FF8C42</small>
+        </div>
+        <div class="rank-gradient grad-bughunter"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="supporter">
+        <div class="rank-icon"><img src="icons/supporter.png" alt="supporter"></div>
+        <div>
+          <div class="rank-name">SUPPORTER</div>
+          <small class="text-muted">Positive lime green.<br>#9CFF42</small>
+        </div>
+        <div class="rank-gradient grad-supporter"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="monthlysupporter">
+        <div class="rank-icon"><img src="icons/monthlysupporter.png" alt="monthlysupporter"></div>
+        <div>
+          <div class="rank-name">MONTHLY SUPPORTER</div>
+          <small class="text-muted">Warm yellow, noticeable but not glaring.<br>#FFD142</small>
+        </div>
+        <div class="rank-gradient grad-monthlysupporter"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="monthlysupporterplus">
+        <div class="rank-icon"><img src="icons/monthlysupporterplus.png" alt="monthlysupporterplus"></div>
+        <div>
+          <div class="rank-name">MONTHLY SUPPORTER+</div>
+          <small class="text-muted">Deeper orange, differentiates from regular supporter.<br>#FF6A42</small>
+        </div>
+        <div class="rank-gradient grad-monthlysupporterplus"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="partner">
+        <div class="rank-icon"><img src="icons/partner.png" alt="partner"></div>
+        <div>
+          <div class="rank-name">PARTNER</div>
+          <small class="text-muted">Premium purple, stands out nicely.<br>#9147FF</small>
+        </div>
+        <div class="rank-gradient grad-partner"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="promoter">
+        <div class="rank-icon"><img src="icons/promoter.png" alt="promoter"></div>
+        <div>
+          <div class="rank-name">PROMOTER</div>
+          <small class="text-muted">Aqua/cyan, easy to distinguish.<br>#42FFC9</small>
+        </div>
+        <div class="rank-gradient grad-promoter"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="vip">
+        <div class="rank-icon"><img src="icons/vip.png" alt="vip"></div>
+        <div>
+          <div class="rank-name">VIP</div>
+          <small class="text-muted">Hot pink, vibrant and readable on all modes.<br>#FF42B4 → #bb719d</small>
+        </div>
+        <div class="rank-gradient grad-vip"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="staff">
+        <div class="rank-icon"><img src="icons/fnlb.png" alt="staff"></div>
+        <div>
+          <div class="rank-name">FNLB STAFF</div>
+          <small class="text-muted">Deep blue, professional and distinct.<br>#0059B9</small>
+        </div>
+        <div class="rank-gradient grad-staff"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="support">
+        <div class="rank-icon"><img src="icons/support.png" alt="support"></div>
+        <div>
+          <div class="rank-name">SUPPORT TEAM</div>
+          <small class="text-muted">Fresh gradient for support staff.<br>#4DC1FF → #42FF7E</small>
+        </div>
+        <div class="rank-gradient grad-support"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="moderation">
+        <div class="rank-icon"><img src="icons/moderation.png" alt="moderation"></div>
+        <div>
+          <div class="rank-name">MODERATION TEAM</div>
+          <small class="text-muted">Red-pink gradient, authority feel.<br>#FF6B6B → #FF4757</small>
+        </div>
+        <div class="rank-gradient grad-moderation"></div>
+      </div>
+
+            <div class="rank-row rank-table" data-role="management">
+        <div class="rank-icon"><img src="icons/management.png" alt="management"></div>
+        <div>
+          <div class="rank-name">MANAGEMENT TEAM</div>
+          <small class="text-muted">Gold gradient, premium leadership feel.<br>#FFD700 → #FFA500</small>
+        </div>
+        <div class="rank-gradient grad-management"></div>
+      </div>
+</div>
+      
+      
+
+    <!-- Right Column: Preview -->
+    <div class="preview-column">
+      <h6 class="text-uppercase text-muted mb-3">Live Preview</h6>
+
+      <div id="preview" class="message-preview">
+        <div class="d-flex align-items-start gap-2">
+          <!-- Avatar - FIXED to always show your Discord avatar -->
+          <img id="previewAvatar" src="https://cdn.discordapp.com/guilds/1106879710744543303/users/633600812970541056/avatars/3f64e6dd451ebc794891431d1c90e888.webp?size=128" 
+               width="36" height="36" class="rounded-circle" alt="Miso's Avatar">
+
+          <!-- Message body -->
+          <div>
+            <div class="d-flex align-items-center flex-wrap gap-1">
+              <!-- Username (gradient only here) - Always shows "Miso" -->
+              <span id="previewName" class="fw-semibold gradient-text g-staff">Miso</span>
+
+              <!-- Server tag badge -->
+              <span class="server-badge">
+                <img src="https://cdn.discordapp.com/clan-badges/1106879710744543303/2804c8b1fa30722efb90993e50fee73c.png"
+                  width="12" height="12" class="rounded" alt="Server tag">
+                <span style="color:var(--text-main); font-size:10px; font-weight:500;font-family: 'gg sans semibold', sans-serif;">FNLB</span>
+              </span>
+
+              <!-- Role icon badge -->
+              <img id="previewRoleIcon" src="icons/fnlb.png" width="18" height="18" class=""
+                alt="Role icon">
+
+              <!-- Full Discord-style verified badge -->
+              <div class="badge-wrapper" title="Verified">
+                <!-- Circular green icon -->
+                <div
+                  style="width:16px; height:16px; border-radius:50%; background: rgb(54, 152, 118); display:flex; align-items:center; justify-content:center;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    style="margin:2px;">
+                    <path fill="#2b2d31"
+                      d="M16.32 14.72a1 1 0 0 1 0-1.41l2.51-2.51a3.98 3.98 0 0 0-5.62-5.63l-2.52 2.51a1 1 0 0 1-1.41-1.41l2.52-2.52a5.98 5.98 0 0 1 8.45 8.46l-2.52 2.51a1 1 0 0 1-1.41 0Z" />
+                    <path fill="#2b2d31"
+                      d="M7.68 9.29a1 1 0 0 1 0 1.41l-2.52 2.51a3.98 3.98 0 1 0 5.63 5.63l2.51-2.52a1 1 0 0 1 1.42 1.42l-2.52 2.51a5.98 5.98 0 0 1-8.45-8.45l2.51-2.51a1 1 0 0 1 1.42 0Z" />
+                    <path fill="#2b2d31" d="M14.7 10.7a1 1 0 0 0-1.4-1.4l-4 4a1 1 0 1 0 1.4 1.4l4-4Z" />
+                  </svg>
+                </div>
+
+                <!-- Badge text -->
+                <div style="font-size:10px; font-weight:700;font-family: 'gg sans', sans-serif;">VERIFIED</div>
+              </div>
+
+              <!-- Device badge -->
+              <svg aria-label="Desktop" width="18" height="18" viewBox="0 0 24 24" fill="#da3e44">
+                <path
+                  d="M4 2.5c-1.103 0-2 .897-2 2v11c0 1.104.897 2 2 2h7v2H7v2h10v-2h-4v-2h7c1.103 0 2-.896 2-2v-11c0-1.103-.897-2-2-2H4Zm16 2v9H4v-9h16Z" />
+              </svg>
+
+              <!-- Timestamp -->
+              <span class="timestamp small">04:22 PM</span>
+            </div>
+
+            <!-- Message content -->
+            <div id="previewText"><span class="message-text">Hello everyone! 👋</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h6 class="text-uppercase text-muted mb-2">Preview Controls</h6>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm" style="background:var(--bg-soft); color:var(--text-main); border:1px solid var(--border-color);" onclick="changePreviewText('Hello everyone! 👋')">Normal</button>
+          <button class="btn btn-sm" style="background:var(--bg-soft); color:var(--text-main); border:1px solid var(--border-color);" onclick="changePreviewText('Testing role visibility in light/dark mode.')">Long Text</button>
+          <button class="btn btn-sm" style="background:var(--bg-soft); color:var(--text-main); border:1px solid var(--border-color);" onclick="changePreviewText('@everyone Important announcement!')">Mention</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-1">• Name gradients animate like Discord boosted roles.</p>
+          <p class="mb-1">• Hover roles to see their appearance in messages.</p>
+          <p class="mb-0">• Use theme toggle to test accessibility in light/dark modes.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0">Theme: <span id="currentTheme">Dark (Onyx)</span></p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const roles = {
+      user: {
+        name: 'user',
+        icon: 'icons/members.png',
+        class: 'g-user'
+      },
+      booster: {
+        name: 'booster',
+        icon: 'icons/booster.png',
+        class: 'g-booster'
+      },
+      translator: {
+        name: 'translator',
+        icon: 'icons/translator.png',
+        class: 'g-translator'
+      },
+      bughunter: {
+        name: 'bughunter',
+        icon: 'icons/bughunter.png',
+        class: 'g-bughunter'
+      },
+      supporter: {
+        name: 'supporter',
+        icon: 'icons/supporter.png',
+        class: 'g-supporter'
+      },
+      monthlysupporter: {
+        name: 'monthlysupporter',
+        icon: 'icons/monthlysupporter.png',
+        class: 'g-monthlysupporter'
+      },
+      monthlysupporterplus: {
+        name: 'monthlysupporterplus',
+        icon: 'icons/monthlysupporterplus.png',
+        class: 'g-monthlysupporterplus'
+      },
+      partner: {
+        name: 'partner',
+        icon: 'icons/partner.png',
+        class: 'g-partner'
+      },
+      promoter: {
+        name: 'promoter',
+        icon: 'icons/promoter.png',
+        class: 'g-promoter'
+      },
+      vip: {
+        name: 'vip',
+        icon: 'icons/vip.png',
+        class: 'g-vip'
+      },
+      staff: {
+        name: 'staff',
+        icon: 'icons/fnlb.png',
+        class: 'g-staff'
+      },
+      support: {
+        name: 'support',
+        icon: 'icons/support.png',
+        class: 'g-support'
+      },
+      moderation: {
+        name: 'moderation',
+        icon: 'icons/moderation.png',
+        class: 'g-moderation'
+      },
+      management: {
+        name: 'management',
+        icon: 'icons/management.png',
+        class: 'g-management'
+      }
+    };
+
+    const preview = document.getElementById('preview');
+    const previewName = document.getElementById('previewName');
+    const previewAvatar = document.getElementById('previewAvatar');
+    const previewRoleIcon = document.getElementById('previewRoleIcon');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const currentTheme = document.getElementById('currentTheme');
+    const body = document.body;
+
+    // Theme switching - now using data-bs-theme
+    function toggleTheme() {
+      const isDark = body.getAttribute('data-bs-theme') === 'dark';
+      if (isDark) {
+        body.setAttribute('data-bs-theme', 'light');
+        themeText.textContent = 'Dark Mode';
+        currentTheme.textContent = 'Light';
+      } else {
+        body.setAttribute('data-bs-theme', 'dark');
+        themeText.textContent = 'Light Mode';
+        currentTheme.textContent = 'Dark (Onyx)';
+      }
+      // Save preference
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    body.setAttribute('data-bs-theme', savedTheme);
+    if (savedTheme === 'light') {
+      themeText.textContent = 'Dark Mode';
+      currentTheme.textContent = 'Light';
+    }
+
+    themeToggle.addEventListener('click', toggleTheme);
+
+    // Role hover functionality
+    document.querySelectorAll('.rank-row').forEach(row => {
+      row.addEventListener('mouseenter', () => {
+        const role = roles[row.dataset.role];
+        preview.style.opacity = 0;
+        setTimeout(() => {
+          // Update the color gradient class only (keeps "Miso" as text)
+          previewName.className = 'fw-semibold gradient-text ' + role.class;
+          // Update ONLY the role icon (avatar stays the same)
+          previewRoleIcon.src = role.icon;
+          preview.style.opacity = 1;
+        }, 100);
+      });
+    });
+
+    // Preview text changer
+    function changePreviewText(text) {
+      const previewText = document.querySelector('#previewText .message-text');
+      previewText.innerHTML = text;
+    }
+  </script>
+
+</body>
+
+</html>
